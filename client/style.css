@@ -941,10 +941,19 @@ button, input, select {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
+  html,
+  body,
+  .app-shell,
+  .topbar,
+  .main-container {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
   html,
   body {
-    overflow-x: hidden;
     overscroll-behavior-y: contain;
     -webkit-tap-highlight-color: transparent;
   }
