@@ -12,6 +12,6 @@
     "build:admin": "npm --prefix admin run build",
     "build:client": "npm --prefix client run build",
     "lint": "npm --prefix admin run lint && npm --prefix client run lint",
-    "install:all": "npm --prefix admin install && npm --prefix client install"
+    "install:all": "npm --prefix admin install --include=dev && npm --prefix client install --include=dev"
   }
 }
