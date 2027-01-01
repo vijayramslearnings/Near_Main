@@ -1,0 +1,6 @@
+{
+  "name": "Nearby Finder",
+  "description": "Discover nearby pharmacies, restaurants, schools, shops, and hospitals with live maps, Haversine distance sorting, multi-modal directions, and instant shopping links.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

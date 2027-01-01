@@ -1,0 +1,17 @@
+{
+  "name": "near-full",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Combined workspace for NearBuy API (server/), Admin (admin/) and Client (client/).",
+  "scripts": {
+    "dev": "node -e \"const { spawn } = require('child_process'); const s = spawn('node', ['server/server.mjs'], { stdio: 'inherit' }); const a = spawn('npm', ['--prefix', 'admin', 'run', 'dev'], { stdio: 'inherit' }); const c = spawn('npm', ['--prefix', 'client', 'run', 'dev'], { stdio: 'inherit' }); const stop = () => { s.kill(); a.kill(); c.kill(); process.exit(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "dev:server": "node server/server.mjs",
+    "dev:admin": "npm --prefix admin run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix admin run build && npm --prefix client run build",
+    "build:admin": "npm --prefix admin run build",
+    "build:client": "npm --prefix client run build",
+    "lint": "npm --prefix admin run lint && npm --prefix client run lint",
+    "install:all": "npm --prefix admin install && npm --prefix client install"
+  }
+}

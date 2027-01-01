@@ -1,0 +1,46 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: nearbuy-server
+    restart: unless-stopped
+    env_file:
+      - server/.env
+    ports:
+      - "5050:5050"
+    volumes:
+      - nearbuy_data:/app/data
+
+  admin:
+    build:
+      context: .
+      dockerfile: admin/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_CLIENT_URL: http://localhost:5174
+        VITE_GOOGLE_MAPS_API_KEY: ${VITE_GOOGLE_MAPS_API_KEY:-}
+    container_name: nearbuy-admin
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "5173:80"
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_ADMIN_URL: http://localhost:5173
+        VITE_GOOGLE_MAPS_API_KEY: ${VITE_GOOGLE_MAPS_API_KEY:-}
+    container_name: nearbuy-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "5174:80"
+
+volumes:
+  nearbuy_data:
