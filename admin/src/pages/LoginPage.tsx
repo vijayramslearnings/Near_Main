@@ -11,7 +11,7 @@ import { BrandMark } from '../components/BrandMark';
 type PortalRole = 'customer' | 'shop_owner';
 type AuthMode = 'login' | 'register';
 
-const CLIENT_URL = ((import.meta.env.VITE_CLIENT_URL as string | undefined) || 'http://localhost:5174').replace(/\/+$/, '');
+const CLIENT_URL = ((import.meta.env.VITE_CLIENT_URL as string | undefined) || (import.meta.env.PROD ? '/' : 'http://localhost:5174')).replace(/\/+$/, '') || '/';
 
 const FEATURES = [
   { icon: TrendingUp, title: 'Live operations', text: 'Track orders, revenue, and deliveries in real time.', color: 'text-[#dd6b1f] bg-[#fff2e6] dark:text-orange-300 dark:bg-orange-500/15' },

@@ -6,7 +6,8 @@ import { defineConfig } from 'vite'
 const apiTarget = process.env.VITE_PROXY_TARGET ?? 'http://localhost:5050'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/admin/' : '/',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
@@ -19,4 +20,4 @@ export default defineConfig({
       '/socket.io': { target: apiTarget, changeOrigin: true, ws: true },
     },
   },
-})
+}))

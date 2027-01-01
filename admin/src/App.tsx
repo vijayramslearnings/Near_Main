@@ -80,7 +80,7 @@ export default function App() {
       <ThemeProvider>
         <ToastProvider>
           <AuthProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
               <Suspense fallback={<RouteFallback />}>
                 <ErrorBoundary fallbackTitle="Page error" fallbackMessage="This page failed to load. You can retry or switch to another section from the sidebar.">
                   <Routes>

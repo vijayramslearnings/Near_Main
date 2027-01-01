@@ -8,7 +8,7 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), '');
   const mapsApiKey = env.VITE_GOOGLE_MAPS_API_KEY || '';
   const apiBaseUrl = (env.VITE_API_BASE_URL || '/api/v1').replace(/\/+$/, '');
-  const adminUrl = (env.VITE_ADMIN_URL || 'http://localhost:5173').replace(/\/+$/, '');
+  const adminUrl = (env.VITE_ADMIN_URL || (mode === 'production' ? '/admin' : 'http://localhost:5173')).replace(/\/+$/, '');
   const proxyTarget = env.VITE_PROXY_TARGET || 'http://localhost:5050';
 
   return {

@@ -101,7 +101,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="border-t border-white/[0.08] p-3">
         <a
-          href={(import.meta.env.VITE_CLIENT_URL as string | undefined) || 'http://localhost:5174'}
+          href={(import.meta.env.VITE_CLIENT_URL as string | undefined) || (import.meta.env.PROD ? '/' : 'http://localhost:5174')}
           target="_blank"
           rel="noopener noreferrer"
           className="mb-2 flex items-center justify-between rounded-lg bg-white/[0.05] px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/10"

@@ -32,6 +32,44 @@ const PORT = Number(process.env.PORT) || 5050;
 const TOKEN_SECRET = process.env.TOKEN_SECRET || 'nearbuy-local-secret';
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
+const ADMIN_DIST = path.join(__dirname, '..', 'admin', 'dist');
+const CLIENT_DIST = path.join(__dirname, '..', 'client', 'dist');
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
+};
+
+function serveStatic(res, distDir, relPath) {
+  const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
+  let filePath = path.join(distDir, safePath);
+  if (!filePath.startsWith(distDir)) return false;
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    const ext = path.extname(filePath).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    fs.createReadStream(filePath).pipe(res);
+    return true;
+  }
+  const indexHtml = path.join(distDir, 'index.html');
+  if (!path.extname(safePath) && fs.existsSync(indexHtml)) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    fs.createReadStream(indexHtml).pipe(res);
+    return true;
+  }
+  return false;
+}
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -369,6 +407,23 @@ const server = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || '/', `http://localhost:${PORT}`);
   const fullPath = url.pathname;
+
+  // Single-server static hosting when deployed (serves admin/dist at /admin and client/dist at /)
+  if (req.method === 'GET' && !fullPath.startsWith('/api/')) {
+    if (fullPath === '/admin') {
+      res.writeHead(302, { Location: '/admin/' });
+      return res.end();
+    }
+    if (fullPath.startsWith('/admin/') && fs.existsSync(ADMIN_DIST)) {
+      const rel = fullPath.slice('/admin/'.length) || 'index.html';
+      if (serveStatic(res, ADMIN_DIST, rel)) return;
+    }
+    if (fs.existsSync(CLIENT_DIST)) {
+      const rel = fullPath.replace(/^\/+/, '') || 'index.html';
+      if (serveStatic(res, CLIENT_DIST, rel)) return;
+    }
+  }
+
   const apiPrefix = '/api/v1';
   const route = fullPath.startsWith(apiPrefix) ? fullPath.slice(apiPrefix.length) || '/' : fullPath;
   const q = Object.fromEntries(url.searchParams.entries());
