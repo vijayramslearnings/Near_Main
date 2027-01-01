@@ -300,6 +300,13 @@ async function loadAllData() {
   } catch {
     state.user = null;
   }
+
+  // Always show the unified Login page first when not signed in
+  if (!state.user) {
+    window.location.replace(`${NEARO_ADMIN_URL}/login`);
+    return;
+  }
+
   try {
     const ordersPath = isShopOwner() ? "/shop/orders" : "/orders";
     const orders = await apiFetch(ordersPath);
@@ -311,6 +318,12 @@ async function loadAllData() {
   renderVendors();
   renderMyShops();
   renderOrders();
+
+  // Route Shop Owners straight to My Shop on first load
+  if (state.user.role === "shop_owner" && state.activeTab === "home" && !loadAllData._routed) {
+    loadAllData._routed = true;
+    switchTab("shop");
+  }
 }
 
 function syncHeader() {
@@ -1093,24 +1106,22 @@ function bindEvents() {
     showToast("Location updated");
   });
 
-  // Role-separated Customer & Shop Owner auth modals
+  // Sign out redirects cleanly back to the unified Login page
   $("customer-login-btn").addEventListener("click", async () => {
     if (state.user) {
       await apiFetch("/auth/logout", { method: "POST" }).catch(() => {});
       state.user = null;
-      syncHeader();
-      renderVendors();
-      showToast("Signed out");
+      window.location.replace(`${NEARO_ADMIN_URL}/login`);
       return;
     }
-    openAuthModal("customer");
+    window.location.replace(`${NEARO_ADMIN_URL}/login`);
   });
   $("shop-login-btn").addEventListener("click", () => {
     if (isShopOwner()) {
       switchTab("shop");
       return;
     }
-    openAuthModal("shop_owner");
+    window.location.replace(`${NEARO_ADMIN_URL}/login`);
   });
   $("role-customer-btn").addEventListener("click", () => {
     state.authRole = "customer";
