@@ -58,13 +58,23 @@ function serveStatic(res, distDir, relPath) {
   if (!filePath.startsWith(distDir)) return false;
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    const cacheHeader =
+      ext === '.html' || ext === '.css' || ext === '.js'
+        ? 'no-cache, must-revalidate'
+        : 'public, max-age=86400';
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': cacheHeader,
+    });
     fs.createReadStream(filePath).pipe(res);
     return true;
   }
   const indexHtml = path.join(distDir, 'index.html');
   if (!path.extname(safePath) && fs.existsSync(indexHtml)) {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-cache, must-revalidate',
+    });
     fs.createReadStream(indexHtml).pipe(res);
     return true;
   }
