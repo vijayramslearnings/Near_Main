@@ -942,48 +942,248 @@ button, input, select {
 }
 
 @media (max-width: 720px) {
+  html,
+  body {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
   .desktop-nav,
-  #admin-link {
+  #admin-link,
+  .brand-text {
     display: none;
   }
 
-  .topbar-inner {
-    padding: 0 14px;
+  /* Swiggy / Zomato-style compact sticky header */
+  .topbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top);
   }
 
+  .topbar-inner {
+    height: 58px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .topbar-actions {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .chip-btn {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-color: transparent;
+    background: var(--bg);
+    justify-content: flex-start;
+  }
+
+  .radius-pill {
+    padding: 6px 10px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  #customer-login-btn,
+  #shop-login-btn {
+    padding: 0 8px;
+    height: 34px;
+    font-size: 11px;
+    flex-shrink: 0;
+    border-radius: 999px;
+  }
+
+  #customer-login-btn span,
+  #shop-login-btn span {
+    display: none;
+  }
+
+  /* Fluid mobile app spacing */
   .main-container {
-    padding: 16px 14px 104px;
+    padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  /* Sleek rounded search + single-row swipeable filter pills */
+  .toolbar-card {
+    padding: 12px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .search-bar {
+    flex: 1 1 100%;
+    height: 46px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 2px 10px rgba(20, 28, 43, 0.05);
+  }
+
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex: 0 0 auto;
+    padding: 7px 14px;
+    font-size: 12.5px;
+  }
+
+  /* Swiggy-style 4x2 compact pastel category tiles */
+  .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .cat-tile {
+    padding: 10px 4px 8px;
+    border-radius: 14px;
+    gap: 4px;
+  }
+
+  .cat-title {
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+
+  /* Crisp Swiggy/Zomato store cards */
+  .section-head {
+    margin: 16px 0 10px;
+  }
+
+  .section-head h2 {
+    font-size: 17px;
+  }
+
+  .vendor-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .vendor-card {
+    padding: 12px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .vendor-cover-wrap {
+    width: 86px;
+    height: 86px;
+    border-radius: 14px;
+  }
+
+  .vendor-name {
+    font-size: 15px;
+  }
+
+  .vendor-meta {
+    font-size: 12px;
+  }
+
+  .detail-hero {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .detail-gallery img {
+    width: 200px;
+    height: 128px;
+  }
+
+  .items-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .item-card {
+    padding: 12px;
+    border-radius: 14px;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
+  .form-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  /* Floating orange Swiggy-style cart bar right above bottom nav */
+  .floating-cart-bar {
+    left: 12px;
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    padding: 13px 18px;
+    border-radius: 16px;
+    justify-content: space-between;
+  }
+
+  /* Frosted native-style bottom tab bar */
   .mobile-bottom-nav {
     position: fixed;
     inset: auto 0 0 0;
-    z-index: 35;
-    background: #fff;
+    z-index: 45;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(20, 28, 43, 0.06);
   }
 
   .mnav-btn {
+    flex: 1;
     border: none;
     background: transparent;
     color: var(--text-secondary);
     font-size: 10.5px;
     font-weight: 700;
     padding: 6px 4px;
-    border-radius: 10px;
+    border-radius: 12px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
+    min-height: 46px;
   }
 
   .mnav-btn.active {
@@ -991,10 +1191,21 @@ button, input, select {
     color: var(--orange-ink);
   }
 
-  .floating-cart-bar {
-    left: 14px;
-    right: 14px;
-    bottom: 68px;
-    justify-content: space-between;
+  /* Bottom-sheet modals on phone (native app feel) */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-card {
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    max-height: 88dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .map-canvas {
+    height: 62dvh;
+    min-height: 360px;
   }
 }
